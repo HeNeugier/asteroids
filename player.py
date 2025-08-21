@@ -4,6 +4,8 @@ from constants import *
 import pygame as pg
 
 class Player(CircleShape):
+    shot_timer = 0
+
     def __init__(self, x, y):
         super().__init__( x, y, PLAYER_RADIUS)
         self.rotation = 0
@@ -23,6 +25,8 @@ class Player(CircleShape):
         self.rotation += PLAYER_TURN_SPEED * dt
 
     def update(self, dt):
+        if self.shot_timer > 0:
+            self.shot_timer -= dt
         keys = pg.key.get_pressed()
 
         if keys[pg.K_a]:
@@ -41,6 +45,9 @@ class Player(CircleShape):
         self.position += direction * PLAYER_SPEED * dt
 
     def shoot(self):
+        if self.shot_timer > 0:
+            return
+        self.shot_timer = PLAYER_SHOOT_COOLDOWN
         direction = pg.Vector2(0,1).rotate(self.rotation)
         shot = Shot(self.position.x, self.position.y)
         shot.velocity = direction * PLAYER_SHOOT_SPEED
