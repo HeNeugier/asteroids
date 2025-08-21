@@ -1,6 +1,9 @@
 import pygame as pg
+import sys
 from constants import *
-from player import *
+from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 
 def main():
@@ -8,9 +11,20 @@ def main():
     screen = pg.display.set_mode([SCREEN_WIDTH,SCREEN_HEIGHT])
     clock = pg.time.Clock()
     dt = 0
-
-    player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
     
+    # Create some groups to hold objects
+    updateable = pg.sprite.Group()
+    drawable = pg.sprite.Group()
+    asteroids = pg.sprite.Group()
+
+    # Assign members to the groups
+    Player.containers = (updateable, drawable)
+    Asteroid.containers = (updateable, drawable, asteroids)
+    AsteroidField.containers = (updateable)
+
+    ast_field = AsteroidField()
+    player = Player(x = SCREEN_WIDTH / 2, y = SCREEN_HEIGHT / 2)
+
     # Main gameloop
     while True:
         # Checking for exit
@@ -19,8 +33,16 @@ def main():
                 return
 
         screen.fill("black")
-        player.update(dt)
-        player.draw(screen)
+        updateable.update(dt)
+
+        # Check player collision
+        for asteroid in asteroids:
+            if player.collision_check(asteroid):
+                sys.exit("Game over!")
+        
+        for entry in drawable:
+            entry.draw(screen)
+
         pg.display.flip()
 
         dt = clock.tick(60) / 1000

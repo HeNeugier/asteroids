@@ -20,3 +20,7 @@ class CircleShape(pg.sprite.Sprite):
         # Intentionally blank, sub-classes must override
         pass
 
+    def collision_check(self, collider):
+        distance = self.position.distance_to(collider.position)
+        return distance < (self.radius + collider.radius)
+            
