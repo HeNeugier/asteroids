@@ -28,3 +28,11 @@ class Player(CircleShape):
             self.rotate(-dt)
         if keys[pg.K_d]:
             self.rotate(dt)
+        if keys[pg.K_w]:
+            self.move(dt)
+        if keys[pg.K_s]:
+            self.move(-dt)
+
+    def move(self, dt):
+        direction = pg.Vector2(0, 1).rotate(self.rotation)
+        self.position += direction * PLAYER_SPEED * dt

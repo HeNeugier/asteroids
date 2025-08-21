@@ -6,7 +6,6 @@ from player import *
 def main():
     pg.init()
     screen = pg.display.set_mode([SCREEN_WIDTH,SCREEN_HEIGHT])
-    print(pg.display.get_driver())
     clock = pg.time.Clock()
     dt = 0
 
